@@ -7,7 +7,7 @@ import java.util.Map;
 public record ApiError(
         int status,
         String error,
-        String messsage,
+        String message,
         Instant timestamp,
         Map<String, String> fieldErrors
         ) {
