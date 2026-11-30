@@ -19,13 +19,16 @@ public record ListingSummary(
         boolean storeVerified,
         Double distanceKm,
         double latitude,
-        double longitude) {
+        double longitude,
+        boolean available,
+        Integer quantity) {
 
     public static ListingSummary from(Listing l, Double distanceKm) {
         Store s = l.getStore();
         return new ListingSummary(l.getId(), l.getTitle(), l.getPrice(), l.getType(), l.getBadge(),
                 l.getCategory().getName(), s.getId(), s.getName(), s.getRatingAvg(),
                 s.getReviewCount(), s.isVerified(), distanceKm,
-                l.getLatitude().doubleValue(), l.getLongitude().doubleValue());
+                l.getLatitude().doubleValue(), l.getLongitude().doubleValue(),
+                l.isAvailable(), l.getQuantity());
     }
 }

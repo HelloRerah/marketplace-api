@@ -32,6 +32,7 @@ public class SecurityConfig {
                     .requestMatchers("/actuator/health/**").permitAll()
                     .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                     .requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers("/api/stores/mine/**").authenticated()
                     .requestMatchers(HttpMethod.GET, "/api/categories", "/api/listings/**", "/api/stores/**").permitAll()
                     .anyRequest().authenticated());
         return http.build();
