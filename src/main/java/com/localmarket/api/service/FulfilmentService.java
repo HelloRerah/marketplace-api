@@ -27,6 +27,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.scheduling.annotation.Scheduled;
+
 
 @Service
 public class FulfilmentService {
@@ -134,6 +136,21 @@ public class FulfilmentService {
         return new TrackingResponse(orderId, order.getStatus(), status, d.getDriverName(), d.getDriverPhone(),
                 d.getVehicle(), progress, remaining, d.getEta(), position[0], position[1],
                 storeLat, storeLng, destLat, destLng, route);
+    }
+    
+        // Every 5 seconds: complete any delivery whose trip time has run out,
+    // even if nobody is watching the tracking screen
+    @Scheduled(fixedDelay = 5000)
+    @Transactional
+    public void completeFinishedDeliveries() {
+        LocalDateTime now = LocalDateTime.now();
+        for (Delivery d : deliveryRepository.findByOrderStatus(OrderStatus.OUT_FOR_DELIVERY)) {
+            LocalDateTime arrival = d.getStartedAt().plusSeconds(d.getDurationSeconds());
+            if (!now.isBefore(arrival)) {
+                d.setStatus(DeliveryStatus.DELIVERED);
+                complete(d.getOrder());
+            }
+        }
     }
 
     private void dispatch(CustomerOrder order) {
