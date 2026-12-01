@@ -35,8 +35,9 @@ public class CatalogController {
             @RequestParam(defaultValue = "15") double radiusKm,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) ListingType type,
-            @RequestParam(required = false) String q) {
-        return catalogService.search(lat, lng, radiusKm, categoryId, type, q);
+            @RequestParam(required = false) String q,
+            @RequestParam(defaultValue = "false") boolean smart) {
+        return catalogService.search(lat, lng, radiusKm, categoryId, type, q, smart);
     }
 
     @GetMapping("/listings/{id}")
